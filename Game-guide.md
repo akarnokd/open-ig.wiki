@@ -200,7 +200,7 @@ To avoid unnecessary draining of credits by the auto-build feature, you can set 
 
 Placing satellites around alien and enemy planets will take their attention sooner or later and destroy it. The same is true for alien satellites around the planets you own.<br>
 <br>
-The better radar a planet has the faster satellites will be detected. The following table displays the survival time (ingame minutes) for each satellite, radar type and difficulty level:<br>
+The better radar a planet has the faster satellites will be detected. The following table displays the survival time (ingame hours) for each satellite, radar type and difficulty level:<br>
 <br>
 <table><thead><th> <b>Satellite</b> </th><th> <b>No radar</b> </th><th> <b>Radar 1.0</b> </th><th> <b>Radar 2.0</b> </th><th> <b>Radar 3.0</b> </th><th> <b>Hubble 2</b> </th></thead><tbody>
 <tr><td> Satellite (EASY) </td><td> infinite </td><td> 48 hours </td><td> 24 hours </td><td> 16 hours </td><td> 12 hours </td></tr>
@@ -316,7 +316,7 @@ For example, if you fire with Rocket 1 at an enemy without ECM, you have a 100% 
 <br>
 <h2>Trait system</h2>
 
-<img src='https://open-ig.googlecode.com/svn/trunk/open-ig/doc/open-ig-traits-screen.png' />
+<img src='https://github.com/akarnokd/open-ig/raw/master/doc/open-ig-traits-screen.png' />
 
 The trait system is planned to provide some customization and replay values for those who do not want to customize a campaign via the Campaign Editor.<br>
 <br>

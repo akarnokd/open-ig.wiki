@@ -27,3 +27,16 @@ sample_end_offset = sample_start_offset + max_offset
 ```
 
 Next, the code adds 15 to `sample_end_offset`?
+
+## Sample registry
+
+```
+// Sample 1 data
+0007 Start (3 bytes, little endian)
+000A End (3 bytes, little endia)
+// Sample 2 data
+0017 Start
+001A End
+// ....
+// up to 255
+```

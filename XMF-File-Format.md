@@ -13,6 +13,8 @@ sample_start_offset = (bytes[0x1101] + 1) * (bytes[0x1102] + 1) * 0x180 + 0x1103
 ```
 Not sure what 0x1101 and 0x1102 means exactly. Maybe `sample count - 1` and `track column -1`?
 
+There are `sample_count` bytes starting at 0x1103. Not sure what these are.
+
 ## Sample end offset
 
 1. Seek to offset 10

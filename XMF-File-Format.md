@@ -13,18 +13,17 @@ sample_start_offset = (bytes[0x1101] + 1) * (bytes[0x1102] + 1) * 0x180 + 0x1103
 ```
 Not sure what 0x1101 and 0x1102 means exactly. Maybe `sample count - 1` and `track column -1`?
 
-Also there is a calculation that seeks into the file:
+## Sample end offset
+
+1. Seek to offset 10
+2. Set max_offset = 0
+3. Read 3 bytes (little endian) as offset value (24 bit) -> ith_offset
+4. Read 13 bytes (discard)
+5. max_offset = max(max_offset, ith_offset)
+6. loop 256 times to 3
 
 ```
-seek_target = 10 * ((bytes[0x1101] + 1) * 256 + (bytes[0x1102] + 1))
+sample_end_offset = sample_start_offset + max_offset
 ```
 
-Then reads 16 bytes (b0, b1, b2, ...) and calculates
-
-```
-sample_start_offset = Max(sample_start_offset, b0 + b1 * 256 + b2 * 65536)
-```
-
-doing this 256 times.
-
-*this makes no sense because the `seek_target` points into somewhere the instruction list or the sample bytes, not offsets*
+Next, the code adds 15 to `sample_end_offset`?

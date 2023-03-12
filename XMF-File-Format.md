@@ -4,41 +4,34 @@ The original game uses a custom tracker file format (a file containing audio sam
 
 # File format
 
-## Sample start offset
+## Main file structure
 
-It is computed from the bytes of the file:
+| Offset | Description |
+|--------|-------------|
+| 0x000000   | Version number? |
+| 0x000001 .. 0x001000 | 256 x 16 bytes of audio sample registry. See [Sample registry](#sample-registry). |
+| 0x001001 .. 0x001100 | 256 tracker section ids, an FF indicates end of sections and where to loop back |
+| 0x001101 | `sample_count` - 1 |
+| 0x001102 | `tracker_section_count` - 1 |
+| 0x001103 .. + `sample_count` | Sample control bytes? |
+| 0x001103 + `sample_count` .. + `sample_count` * `tracker_section_count` * 0x180 | The tracker instruction bytes. See [#tracker-instruction-bytes] |
+| 0x001103 + `sample_count` + `sample_count` * `tracker_section_count` * 0x180 .. EOF | The audio sample bytes. See [#sample-registry] to calculate boundaries. |
 
-```
-sample_start_offset = (bytes[0x1101] + 1) * (bytes[0x1102] + 1) * 0x180 + 0x1103 + (bytes[0x1101] + 1);
-```
-Not sure what 0x1101 and 0x1102 means exactly. Maybe `sample count - 1` and `track column -1`?
 
-There are `sample_count` bytes starting at 0x1103. Not sure what these are.
-
-## Sample end offset
-
-1. Seek to offset 10
-2. Set max_offset = 0
-3. Read 3 bytes (little endian) as offset value (24 bit) -> ith_offset
-4. Read 13 bytes (discard)
-5. max_offset = max(max_offset, ith_offset)
-6. loop 256 times to 3
-
-```
-sample_end_offset = sample_start_offset + max_offset
-```
-
-Next, the code adds 15 to `sample_end_offset`?
 
 ## Sample registry
 
-```
-// Sample 1 data
-0007 Start (3 bytes, little endian)
-000A End (3 bytes, little endia)
-// Sample 2 data
-0017 Start
-001A End
-// ....
-// up to 255
-```
+| Offset | Description |
+| 0x00 .. 0x02 | 3 bytes of offset 1, little endian |
+| 0x03 .. 0x05 | 3 bytes of offset 2, little endian |
+| 0x06 .. 0x08 | 3 bytes of offset 3, little endian |
+| 0x09 .. 0x11 | 3 bytes of offset 4, little endian |
+| 0x12 | Some flag |
+| 0x13 | Another flag |
+| 0x14 .. 0x15 | Sample frequency in Hz |
+
+A `sample_size` is `offset 4` - `offset 3`.
+
+The first sample starts at file offset `0x1103` + `sample_count` + `sample_count` * `tracker_section_count` * `0x180`.
+
+The next samle starts after the first sample's `sample_size` bytes.

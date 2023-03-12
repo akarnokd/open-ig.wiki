@@ -14,10 +14,8 @@ The original game uses a custom tracker file format (a file containing audio sam
 | 0x001101 | `sample_count` - 1 |
 | 0x001102 | `tracker_section_count` - 1 |
 | 0x001103 .. + `sample_count` | Sample control bytes? |
-| 0x001103 + `sample_count` .. + `sample_count` * `tracker_section_count` * 0x180 | The tracker instruction bytes. See [#tracker-instruction-bytes] |
-| 0x001103 + `sample_count` + `sample_count` * `tracker_section_count` * 0x180 .. EOF | The audio sample bytes. See [#sample-registry] to calculate boundaries. |
-
-
+| 0x001103 + `sample_count` .. + `sample_count` * `tracker_section_count` * 0x180 | The tracker instruction bytes. See [Tracker Instructions](#tracker-instruction-bytes) |
+| 0x001103 + `sample_count` + `sample_count` * `tracker_section_count` * 0x180 .. EOF | The audio sample bytes. [Sample registry](#sample-registry) to calculate boundaries. |
 
 ## Sample registry
 
@@ -35,3 +33,15 @@ A `sample_size` is `offset 4` - `offset 3`.
 The first sample starts at file offset `0x1103` + `sample_count` + `sample_count` * `tracker_section_count` * `0x180`.
 
 The next samle starts after the first sample's `sample_size` bytes.
+
+## Tracker instructions
+
+A tracker is built up from sections. One section is `sample_count` * 6 * `0x180` bytes long. So one section holds `0x180` rows of instructions. Each row has 6 parameters for each `sample_count` samples.
+
+| Offset | Description |
+| 00 | Frequency shift indicator (i.e., note?) |
+| 01 | Sample number (1-based) |
+| 02 | ?? |
+| 03 | ?? |
+| 04 | ?? |
+| 05 | ?? |

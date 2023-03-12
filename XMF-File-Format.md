@@ -20,6 +20,7 @@ The original game uses a custom tracker file format (a file containing audio sam
 ## Sample registry
 
 | Offset | Description |
+|--------|-------------|
 | 0x00 .. 0x02 | 3 bytes of offset 1, little endian |
 | 0x03 .. 0x05 | 3 bytes of offset 2, little endian |
 | 0x06 .. 0x08 | 3 bytes of offset 3, little endian |
@@ -39,6 +40,7 @@ The next samle starts after the first sample's `sample_size` bytes.
 A tracker is built up from sections. One section is `sample_count` * 6 * `0x180` bytes long. So one section holds `0x180` rows of instructions. Each row has 6 parameters for each `sample_count` samples.
 
 | Offset | Description |
+|--------|-------------|
 | 00 | Frequency shift indicator (i.e., note?) |
 | 01 | Sample number (1-based) |
 | 02 | ?? |

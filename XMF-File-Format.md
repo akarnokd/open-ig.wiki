@@ -24,10 +24,10 @@ The original game uses a custom tracker file format (a file containing audio sam
 | 0x00 .. 0x02 | 3 bytes of offset 1, little endian |
 | 0x03 .. 0x05 | 3 bytes of offset 2, little endian |
 | 0x06 .. 0x08 | 3 bytes of offset 3, little endian |
-| 0x09 .. 0x11 | 3 bytes of offset 4, little endian |
-| 0x12 | Some flag |
-| 0x13 | Another flag |
-| 0x14 .. 0x15 | Sample frequency in Hz |
+| 0x09 .. 0x0B | 3 bytes of offset 4, little endian |
+| 0x0C | Some flag |
+| 0x0D | Another flag |
+| 0x0E .. 0x0F | Sample frequency in Hz |
 
 A `sample_size` is `offset 4` - `offset 3`.
 

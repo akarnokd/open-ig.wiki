@@ -35,6 +35,8 @@ The first sample starts at file offset `0x1103` + `sample_count` + `sample_count
 
 The next samle starts after the first sample's `sample_size` bytes.
 
+:question: My best guess is that `offsetX` are used as where to upload and locate the samples in the Gravis Ultrasound memory (or its Sound Blaster Emulation?).
+
 ## Tracker instructions
 
 A tracker is built up from sections. One section is `sample_count` * 6 * `0x180` bytes long. So one section holds `0x180` rows of instructions. Each row has 6 parameters for each `sample_count` samples.
@@ -43,7 +45,7 @@ A tracker is built up from sections. One section is `sample_count` * 6 * `0x180`
 |--------|-------------|
 | 00 | Frequency shift indicator (i.e., note?) |
 | 01 | Sample number (1-based) |
-| 02 | ?? |
-| 03 | ?? |
-| 04 | ?? |
-| 05 | ?? |
+| 02 | Function 1 |
+| 03 | Function 2 |
+| 04 | Function 2 Subfunction |
+| 05 | Function 1 Subfunction |

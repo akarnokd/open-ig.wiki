@@ -13,7 +13,7 @@ The original game uses a custom tracker file format (a file containing audio sam
 | 0x001001 .. 0x001100 | 256 tracker section ids, an FF indicates end of sections and where to loop back |
 | 0x001101 | `sample_count` - 1 |
 | 0x001102 | `tracker_section_count` - 1 |
-| 0x001103 .. + `sample_count` | Sample control bytes? |
+| 0x001103 .. + `sample_count` | Sample default balance. Left (0 .. 7 .. 15) Right. |
 | 0x001103 + `sample_count` .. + `sample_count` * `tracker_section_count` * 0x180 | The tracker instruction bytes. See [Tracker Instructions](#tracker-instruction-bytes) |
 | 0x001103 + `sample_count` + `sample_count` * `tracker_section_count` * 0x180 .. EOF | The audio sample bytes. [Sample registry](#sample-registry) to calculate boundaries. |
 

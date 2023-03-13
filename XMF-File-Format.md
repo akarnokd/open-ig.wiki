@@ -8,7 +8,7 @@ The original game uses a custom tracker file format (a file containing audio sam
 
 | Offset | Description |
 |--------|-------------|
-| 0x000000   | Version number? |
+| 0x000000   | [Version number](#version-number) |
 | 0x000001 .. 0x001000 | 256 x 16 bytes of audio sample registry. See [Sample registry](#sample-registry). |
 | 0x001001 .. 0x001100 | 256 tracker section ids, an FF indicates end of sections and where to loop back |
 | 0x001101 | `sample_count` - 1 |
@@ -16,6 +16,20 @@ The original game uses a custom tracker file format (a file containing audio sam
 | 0x001103 .. + `sample_count` | Sample control bytes? |
 | 0x001103 + `sample_count` .. + `sample_count` * `tracker_section_count` * 0x180 | The tracker instruction bytes. See [Tracker Instructions](#tracker-instruction-bytes) |
 | 0x001103 + `sample_count` + `sample_count` * `tracker_section_count` * 0x180 .. EOF | The audio sample bytes. [Sample registry](#sample-registry) to calculate boundaries. |
+
+### Version number
+
+Our files have version `0x03` but the decoder has special path for setting the frequency for version `0x02`.
+
+For version `0x02`
+
+`Frequency = Sample_Frequency / 64 + Some_Sample_Property_1 / 64`
+
+For version `0x03`
+
+`Frequency = Sample_Frequency * Some_Sample_Property_1 / 8363 / 64`
+
+*(where 8363 is a typical Amiga frequency number.)*
 
 ## Sample registry
 

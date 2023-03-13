@@ -21,12 +21,12 @@ The original game uses a custom tracker file format (a file containing audio sam
 
 | Offset | Description |
 |--------|-------------|
-| 0x00 .. 0x02 | 3 bytes of offset 1, little endian |
-| 0x03 .. 0x05 | 3 bytes of offset 2, little endian |
-| 0x06 .. 0x08 | 3 bytes of offset 3, little endian |
-| 0x09 .. 0x0B | 3 bytes of offset 4, little endian |
+| 0x00 .. 0x02 | Sample playback shift relative to the start offset (24 bit little endian) |
+| 0x03 .. 0x05 | Sample start relative shift (24 bit little endian) |
+| 0x06 .. 0x08 | Sample start offset in memory (24 bit little endian) |
+| 0x09 .. 0x0B | Sample end offset + 1 in memory (24 bit little endian) |
 | 0x0C | Some flag |
-| 0x0D | Another flag |
+| 0x0D | [Control Flags](#registry-control-flags) |
 | 0x0E .. 0x0F | Sample frequency in Hz |
 
 A `sample_size` is `offset 4` - `offset 3`.
@@ -35,7 +35,20 @@ The first sample starts at file offset `0x1103` + `sample_count` + `sample_count
 
 The next samle starts after the first sample's `sample_size` bytes.
 
-:question: My best guess is that `offsetX` are used as where to upload and locate the samples in the Gravis Ultrasound memory (or its Sound Blaster Emulation?).
+### Registry Control Flags
+
+The flags are directly sent to the Gravis Ultrasound Voice Control register
+
+| Bit | Description |
+|-----|-------------|
+| 0 | Voice Stopped (probably unused) |
+| 1 | Force stop voice (probably unused) |
+| 2 | Voice data type: 0 = 8 bit, 1 = 16 bit |
+| 3 | Loop Voice |
+| 4 | Bi-directional playback |
+| 5 | Wave IRQ (probably unused) |
+| 6 | Direction indicator: 0 = forward, 1 = backward |
+| 7 | Pending IRQ (probably unused) |
 
 ## Tracker instructions
 

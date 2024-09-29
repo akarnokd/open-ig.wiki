@@ -43,6 +43,11 @@
 | CTRL+X | Any | Toggle between fixed 30 frame/sec rendering and unrestricted frame/sec rendering modes |
 | CTRL+Y | Any | Toggle UI debug mode. |
 | CTRL+R | Colony | Toggle weather effects. |
+| CTRL+DELETE | Colony | Demolish the currently selected building |
+| CTRL+SHIFT+DELETE | Colony | Demolish all buildings except the colony hub |
+| U | Colony | Upgrade the currently selected building one level |
+| CTRL+U | Colony | Upgrade the currently selected building to max level |
+| CTRL+SHIFT+U | Colony | Upgrade all buildings to the max level |
 
 ## Mouse gestures ##
 
